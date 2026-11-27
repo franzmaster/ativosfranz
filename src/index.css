@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-franz-black: #050507;
+  --color-franz-surface: #0C0C10;
+  --color-franz-card: #13131A;
+  --color-franz-border: #22222E;
+  --color-franz-orange: #FF6B00;
+  --color-franz-orangeHover: #FF8533;
+  --color-franz-green: #00E676;
+  --color-franz-greenDark: #00B25B;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 42s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes heroRise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-rise {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: heroRise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.hero-rise-2 {
+  animation-delay: 0.08s;
+}
+
+.hero-rise-3 {
+  animation-delay: 0.16s;
+}
+
+.hero-rise-4 {
+  animation-delay: 0.24s;
+}
+
+.hero-rise-5 {
+  animation-delay: 0.34s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+body {
+  background-color: #050507;
+  color: #F8FAFC;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.glow-orange {
+  box-shadow: 0 0 30px -5px rgba(255, 107, 0, 0.35);
+}
+
+.glow-green {
+  box-shadow: 0 0 30px -5px rgba(0, 230, 118, 0.25);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0C0C10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #22222E;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF6B00;
+}

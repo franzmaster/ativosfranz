@@ -1,0 +1,6 @@
+{
+  "name": "Ativos Franz",
+  "description": "Negocie mais de 100 ativos globais em tempo real com simulador interativo, cotações ao vivo e timer personalizável.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

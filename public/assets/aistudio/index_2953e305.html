@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ativos Franz | Negocie Mais de 100 Ativos Globais em Tempo Real</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            franz: {
+              black: '#050507',
+              surface: '#0C0C10',
+              card: '#13131A',
+              border: '#22222E',
+              orange: '#FF6B00',
+              orangeHover: '#FF8533',
+              green: '#00E676',
+              greenDark: '#00B25B',
+            }
+          },
+          animation: {
+            'marquee': 'marquee 40s linear infinite',
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #050507;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0C0C10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #22222E;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF6B00;
+    }
+
+    .glow-orange {
+      box-shadow: 0 0 30px -5px rgba(255, 107, 0, 0.35);
+    }
+    .glow-green {
+      box-shadow: 0 0 30px -5px rgba(0, 230, 118, 0.25);
+    }
+    .grid-bg {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Hero estilo Apple */
+    .hero-rise{opacity:0;transform:translateY(14px);animation:heroRise .9s cubic-bezier(.2,.7,.2,1) forwards}
+    .hero-rise:nth-child(2){animation-delay:.1s}
+    .hero-rise:nth-child(3){animation-delay:.2s}
+    .hero-rise:nth-child(4){animation-delay:.35s;animation-duration:1.1s}
+    .hero-rise:nth-child(5){animation-delay:.5s}
+    @keyframes heroRise{to{opacity:1;transform:none}}
+    @media (prefers-reduced-motion:reduce){.hero-rise{animation:none;opacity:1;transform:none}}
+    .rbtn[aria-pressed="true"]{background:#fff;color:#000}
+    .rbtn[aria-pressed="true"] small{color:#444}
+  </style>
+</head>
+<body class="antialiased selection:bg-franz-orange selection:text-black">
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-franz-black/85 backdrop-blur-xl border-b border-franz-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-franz-orange to-orange-700 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0v5m0-5h-5"/>
+            </svg>
+          </div>
+          <div>
+            <span class="text-xl font-extrabold tracking-tight text-white">ATIVOS <span class="text-franz-orange">FRANZ</span></span>
+            <span class="block text-[10px] font-mono uppercase tracking-widest text-franz-green">Terminal Pro 24/7</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+          <a href="#ativos" class="hover:text-franz-orange transition-colors flex items-center gap-1.5">
+            Ativos <span class="px-1.5 py-0.5 text-[10px] font-mono bg-franz-green/15 text-franz-green rounded-full border border-franz-green/30">+110</span>
+          </a>
+          <a href="#como-funciona" class="hover:text-franz-orange transition-colors">Como Funciona</a>
+          <a href="#recursos" class="hover:text-franz-orange transition-colors">Social Trading</a>
+          <a href="#plataformas" class="hover:text-franz-orange transition-colors">Apps</a>
+          <a href="#faq" class="hover:text-franz-orange transition-colors">FAQ</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-3">
+          <button onclick="openModal('demo')" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-franz-green border border-franz-green/40 hover:bg-franz-green/10 transition-all">
+            <span class="w-2 h-2 rounded-full bg-franz-green animate-ping"></span>
+            Demo $10.000
+          </button>
+          <button onclick="openModal('real')" class="px-5 py-2.5 rounded-lg text-sm font-bold text-black bg-franz-orange hover:bg-franz-orangeHover glow-orange transition-all">
+            Começar Agora
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TICKER BAR -->
+  <div class="pt-16 md:pt-20 bg-franz-surface border-b border-franz-border overflow-hidden">
+    <div class="py-2.5 flex whitespace-nowrap animate-marquee hover:[animation-play-state:paused]" id="ticker-track">
+      <!-- Populated via JS -->
+    </div>
+  </div>
+
+  <!-- HERO SECTION (estilo Apple) -->
+  <section class="relative pt-14 pb-16 lg:pt-24 lg:pb-24 overflow-hidden">
+    <div class="absolute inset-x-0 top-0 h-[560px] pointer-events-none" style="background:radial-gradient(55% 60% at 50% 0%,rgba(255,107,0,.18),transparent 72%)"></div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <h1 class="hero-rise text-[2.75rem] sm:text-6xl lg:text-8xl font-bold tracking-[-0.035em] leading-[1.04] text-white max-w-4xl mx-auto">
+        Investir nos mercados globais ficou mais rápido.
+        <span class="block text-gray-500">Do depósito à ordem, em segundos.</span>
+      </h1>
+      <p class="hero-rise mt-6 text-xl sm:text-2xl leading-snug tracking-tight text-gray-400 max-w-2xl mx-auto">
+        Negocie ações, criptomoedas, forex, commodities e índices com retorno de até <strong class="text-white font-semibold">95%</strong> e zero de corretagem.
+      </p>
+      <div class="hero-rise mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">
+        <button onclick="openModal('demo')" class="inline-flex items-center justify-center min-h-[52px] px-8 rounded-full text-lg font-semibold text-black bg-franz-orange hover:bg-franz-orangeHover active:scale-[0.97] transition-all">Testar demo com $10.000</button>
+        <button onclick="openModal('real')" class="text-lg text-franz-orange hover:underline underline-offset-4">Criar conta real ›</button>
+      </div>
+
+      <div class="hero-rise mt-14 max-w-4xl mx-auto text-left">
+<div class="rounded-[28px] border border-franz-border p-4 sm:p-6 relative" style="background:linear-gradient(180deg,#13131A,#0A0A0E);box-shadow:0 40px 120px -30px rgba(255,107,0,.30)">
+            <!-- Terminal Header -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-franz-border">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-franz-orange/20 border border-franz-orange/40 flex items-center justify-center font-mono font-bold text-franz-orange text-xs" id="sim-symbol-badge">
+                  BTC
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-white text-sm sm:text-base" id="sim-asset-name">Bitcoin / USD</span>
+                    <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded bg-franz-green/15 text-franz-green" id="sim-payout">92% Payout</span>
+                  </div>
+                  <span class="text-xs font-mono text-gray-400" id="sim-price">$94,280.40</span>
+                </div>
+              </div>
+
+              <div class="text-right">
+                <span class="block text-[10px] uppercase tracking-wider text-gray-400">Saldo Demo</span>
+                <span class="font-mono font-bold text-franz-green text-sm sm:text-base" id="sim-balance">$10,000.00</span>
+              </div>
+            </div>
+
+            <!-- Live Canvas Chart -->
+            <div class="relative my-4 h-60 sm:h-64 bg-franz-black rounded-xl border border-franz-border overflow-hidden">
+              <canvas id="heroChart" class="w-full h-full"></canvas>
+              <div id="trade-feedback" class="hidden absolute top-3 left-3 px-3 py-1.5 rounded-lg text-xs font-mono font-bold backdrop-blur-md"></div>
+              <div id="sim-source" class="absolute bottom-2 right-3 text-[10px] font-mono text-gray-500">CONECTANDO…</div>
+            </div>
+
+            <!-- Terminal Controls -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 items-center">
+              <div class="bg-franz-card border border-franz-border rounded-xl p-2.5">
+                <span class="block text-[10px] text-gray-400 uppercase">Investimento</span>
+                <div class="flex items-center justify-between mt-1">
+                  <button onclick="adjustStake(-10)" class="text-gray-400 hover:text-white font-bold px-1">-</button>
+                  <span class="font-mono font-bold text-white text-sm" id="sim-stake">$100</span>
+                  <button onclick="adjustStake(10)" class="text-gray-400 hover:text-white font-bold px-1">+</button>
+                </div>
+              </div>
+
+              <div class="bg-franz-card border border-franz-border rounded-xl p-2.5">
+                <span class="block text-[10px] text-gray-400 uppercase">Retorno Est.</span>
+                <span class="font-mono font-bold text-franz-green text-sm block mt-1" id="sim-return">$192.00</span>
+              </div>
+
+              <button onclick="placeDemoTrade('UP')" class="h-full py-3 rounded-xl bg-franz-green hover:bg-franz-greenDark text-black font-extrabold text-sm flex items-center justify-center gap-1.5 transition-all active:scale-95">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+                COMPRA
+              </button>
+
+              <button onclick="placeDemoTrade('DOWN')" class="h-full py-3 rounded-xl bg-franz-orange hover:bg-franz-orangeHover text-black font-extrabold text-sm flex items-center justify-center gap-1.5 transition-all active:scale-95">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                VENDA
+              </button>
+            </div>
+          </div>
+      </div>
+
+      <div class="hero-rise mt-10">
+        <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-2 text-[15px] text-gray-400">
+          <span>Depósito via PIX a partir de <b class="text-white font-semibold">$10</b></span>
+          <span><b class="text-white font-semibold">0%</b> de comissão de execução</span>
+          <span>Suporte em português <b class="text-white font-semibold">24/7</b></span>
+        </div>
+        <p class="mt-5 text-xs text-gray-500 max-w-xl mx-auto leading-snug">Negociar ativos financeiros envolve risco e pode não ser adequado a todos os investidores. Pratique na conta demo antes de usar dinheiro real.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEY METRICS BAR (Inspired by ExpertOption transparency block) -->
+  <section class="bg-franz-surface border-y border-franz-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
+        <div class="p-4 rounded-xl bg-franz-card/60 border border-franz-border">
+          <div class="text-3xl font-black font-mono text-franz-orange">113+</div>
+          <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Ativos Globais</div>
+        </div>
+        <div class="p-4 rounded-xl bg-franz-card/60 border border-franz-border">
+          <div class="text-3xl font-black font-mono text-franz-green">$10</div>
+          <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Depósito Mínimo</div>
+        </div>
+        <div class="p-4 rounded-xl bg-franz-card/60 border border-franz-border">
+          <div class="text-3xl font-black font-mono text-white">$1</div>
+          <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Operação Mínima</div>
+        </div>
+        <div class="p-4 rounded-xl bg-franz-card/60 border border-franz-border">
+          <div class="text-3xl font-black font-mono text-franz-green">0%</div>
+          <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Taxas e Comissões</div>
+        </div>
+        <div class="col-span-2 md:col-span-1 p-4 rounded-xl bg-franz-card/60 border border-franz-border">
+          <div class="text-3xl font-black font-mono text-franz-orange">24/7</div>
+          <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Mercado & Suporte</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO INTERATIVO DE +100 ATIVOS -->
+  <section id="ativos" class="py-20 bg-franz-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-franz-orange">Catálogo Completo</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">
+            Mais de <span class="text-franz-green">100 Ativos</span> para Negociar Agora
+          </h2>
+          <p class="text-gray-400 mt-2 max-w-2xl">
+            Selecione qualquer ativo abaixo para testar imediatamente no simulador ou filtrar entre Ações (B3 & EUA), Criptomoedas, Forex, Commodities e Índices.
+          </p>
+        </div>
+
+        <!-- Search Box -->
+        <div class="relative w-full md:w-80">
+          <svg class="w-5 h-5 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input type="text" id="asset-search" placeholder="Buscar ativo (ex: PETR4, BTC, Ouro)..." class="w-full pl-11 pr-4 py-3 bg-franz-card border border-franz-border rounded-xl text-sm text-white placeholder-gray-500 focus:outline-none focus:border-franz-orange transition-colors" />
+        </div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="flex flex-wrap items-center gap-2.5 mb-8" id="category-filters">
+        <button data-cat="all" class="cat-btn active px-4 py-2 rounded-lg text-xs font-bold bg-franz-orange text-black transition-all">Todos (<span id="count-all">113</span>)</button>
+        <button data-cat="Ações" class="cat-btn px-4 py-2 rounded-lg text-xs font-bold bg-franz-card text-gray-300 border border-franz-border hover:border-franz-orange transition-all">Ações (<span id="count-acoes">36</span>)</button>
+        <button data-cat="Cripto" class="cat-btn px-4 py-2 rounded-lg text-xs font-bold bg-franz-card text-gray-300 border border-franz-border hover:border-franz-orange transition-all">Criptomoedas (<span id="count-cripto">25</span>)</button>
+        <button data-cat="Forex" class="cat-btn px-4 py-2 rounded-lg text-xs font-bold bg-franz-card text-gray-300 border border-franz-border hover:border-franz-orange transition-all">Forex (<span id="count-forex">24</span>)</button>
+        <button data-cat="Commodities" class="cat-btn px-4 py-2 rounded-lg text-xs font-bold bg-franz-card text-gray-300 border border-franz-border hover:border-franz-orange transition-all">Commodities (<span id="count-commodities">14</span>)</button>
+        <button data-cat="Índices" class="cat-btn px-4 py-2 rounded-lg text-xs font-bold bg-franz-card text-gray-300 border border-franz-border hover:border-franz-orange transition-all">Índices (<span id="count-indices">14</span>)</button>
+      </div>
+
+      <!-- Assets Counter Info -->
+      <div class="flex items-center justify-between text-xs font-mono text-gray-400 mb-4">
+        <span>Exibindo <strong class="text-white" id="showing-count">0</strong> de <strong class="text-franz-green" id="total-filtered-count">113</strong> ativos</span>
+        <button id="toggle-all-btn" onclick="toggleShowAll()" class="text-franz-orange hover:underline font-bold">Mostrar todos os 113 ativos de uma vez</button>
+      </div>
+
+      <!-- Assets Grid -->
+      <div id="assets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Load More Button -->
+      <div class="mt-8 text-center" id="load-more-container">
+        <button onclick="showMoreAssets()" class="px-8 py-3.5 rounded-xl bg-franz-card border border-franz-border hover:border-franz-green text-sm font-bold text-white transition-all">
+          Carregar Mais Ativos
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS (3 Steps like ExpertOption) -->
+  <section id="como-funciona" class="py-20 bg-franz-surface border-y border-franz-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-mono font-bold uppercase tracking-widest text-franz-green">Simples e Rápido</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Como Funciona a Ativos Franz</h2>
+        <p class="text-gray-400 mt-3">Comece a operar nos principais mercados financeiros do mundo em menos de 3 minutos.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Step 1 -->
+        <div class="relative p-8 rounded-2xl bg-franz-card border border-franz-border hover:border-franz-orange/60 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-franz-orange/15 border border-franz-orange/30 text-franz-orange font-mono font-black text-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">01</div>
+          <h3 class="text-xl font-bold text-white mb-3">Deposite com Facilidade</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Abra sua conta real ou teste na Demo gratuita. Suportamos mais de 20 sistemas de pagamento, incluindo <strong>PIX instantâneo</strong>, cartões Visa/Mastercard e criptomoedas.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="relative p-8 rounded-2xl bg-franz-card border border-franz-border hover:border-franz-green/60 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-franz-green/15 border border-franz-green/30 text-franz-green font-mono font-black text-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">02</div>
+          <h3 class="text-xl font-bold text-white mb-3">Negocie +100 Ativos</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Escolha entre 113 ativos globais. Utilize <strong>4 tipos de gráficos</strong>, mais de <strong>25 indicadores técnicos</strong> (RSI, MACD, Bollinger) e acompanhe notícias em tempo real.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="relative p-8 rounded-2xl bg-franz-card border border-franz-border hover:border-franz-orange/60 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-franz-orange/15 border border-franz-orange/30 text-franz-orange font-mono font-black text-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">03</div>
+          <h3 class="text-xl font-bold text-white mb-3">Saque Sem Burocracia</h3>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Solicite seus lucros a qualquer momento diretamente para sua conta bancária via PIX ou carteira digital com <strong>0% de taxa de saque</strong> e criptografia bancária.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL TRADING & TECHNICAL FEATURES -->
+  <section id="recursos" class="py-20 bg-franz-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        
+        <!-- Left Feature List -->
+        <div class="space-y-6">
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-franz-orange">Tecnologia & Comunidade</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-white">Social Trading & Análise Profissional</h2>
+          <p class="text-gray-400 leading-relaxed">
+            Não opere sozinho. Na Ativos Franz você visualiza o sentimento do mercado em tempo real e acompanha as operações dos traders mais lucrativos da plataforma.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <div class="flex gap-4 p-4 rounded-xl bg-franz-card border border-franz-border">
+              <div class="w-10 h-10 shrink-0 rounded-lg bg-franz-green/15 text-franz-green flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-bold text-white">Copie os Melhores Traders</h4>
+                <p class="text-xs text-gray-400 mt-1">Veja o volume aberto, taxa de acerto e copie operações em tempo real com um clique.</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 p-4 rounded-xl bg-franz-card border border-franz-border">
+              <div class="w-10 h-10 shrink-0 rounded-lg bg-franz-orange/15 text-franz-orange flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-bold text-white">25+ Indicadores e Linhas de Tendência</h4>
+                <p class="text-xs text-gray-400 mt-1">Ferramentas avançadas de desenho, velas Heikin-Ashi, Barras e Área sem atraso nas cotações.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Social Trading Live Feed Mockup -->
+        <div class="bg-franz-surface border border-franz-border rounded-2xl p-6">
+          <div class="flex items-center justify-between pb-4 border-b border-franz-border mb-4">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-franz-green animate-pulse"></span>
+              <h3 class="font-bold text-white text-sm">Top Traders Online (Social Trading)</h3>
+            </div>
+            <span class="text-xs font-mono text-gray-400">Últimas 24h</span>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-3.5 rounded-xl bg-franz-card border border-franz-border">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-franz-orange text-black font-black flex items-center justify-center text-xs">LF</div>
+                <div>
+                  <div class="text-sm font-bold text-white">Lucas_FranzPro</div>
+                  <div class="text-[11px] font-mono text-gray-400">Operando: BTC/USD • 89% Winrate</div>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-sm font-mono font-bold text-franz-green">+$4,820.00</div>
+                <button onclick="openModal('demo')" class="text-[11px] text-franz-orange hover:underline font-bold">Copiar Trader</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between p-3.5 rounded-xl bg-franz-card border border-franz-border">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-franz-green text-black font-black flex items-center justify-center text-xs">MC</div>
+                <div>
+                  <div class="text-sm font-bold text-white">Marina_Capital</div>
+                  <div class="text-[11px] font-mono text-gray-400">Operando: NVDA & AAPL • 84% Winrate</div>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-sm font-mono font-bold text-franz-green">+$3,190.50</div>
+                <button onclick="openModal('demo')" class="text-[11px] text-franz-orange hover:underline font-bold">Copiar Trader</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between p-3.5 rounded-xl bg-franz-card border border-franz-border">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-gray-700 text-white font-black flex items-center justify-center text-xs">RS</div>
+                <div>
+                  <div class="text-sm font-bold text-white">Rafael_Scalp</div>
+                  <div class="text-[11px] font-mono text-gray-400">Operando: EUR/USD & Ouro • 81% Winrate</div>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-sm font-mono font-bold text-franz-green">+$2,415.00</div>
+                <button onclick="openModal('demo')" class="text-[11px] text-franz-orange hover:underline font-bold">Copiar Trader</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Market Sentiment Bar -->
+          <div class="mt-5 pt-4 border-t border-franz-border">
+            <div class="flex justify-between text-xs font-mono mb-2">
+              <span class="text-franz-green font-bold">74% Compradores (Alta)</span>
+              <span class="text-franz-orange font-bold">26% Vendedores (Baixa)</span>
+            </div>
+            <div class="w-full h-2.5 bg-franz-orange/80 rounded-full overflow-hidden">
+              <div class="h-full bg-franz-green" style="width: 74%"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MULTI-PLATFORM SECTION -->
+  <section id="plataformas" class="py-16 bg-franz-surface border-y border-franz-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="text-xs font-mono font-bold uppercase tracking-widest text-franz-green">Para Todos os Dispositivos</span>
+      <h2 class="text-2xl sm:text-3xl font-black text-white mt-2 mb-8">Opere de Onde Estiver</h2>
+      
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-4">
+        <div class="p-5 rounded-xl bg-franz-card border border-franz-border hover:border-franz-orange transition-all cursor-pointer" onclick="openModal('demo')">
+          <div class="text-franz-orange font-bold text-sm">Web Trader</div>
+          <div class="text-xs text-gray-400 mt-1">Todos os Navegadores</div>
+        </div>
+        <div class="p-5 rounded-xl bg-franz-card border border-franz-border hover:border-franz-green transition-all cursor-pointer" onclick="openModal('demo')">
+          <div class="text-white font-bold text-sm">Android App</div>
+          <div class="text-xs text-gray-400 mt-1">Google Play & APK</div>
+        </div>
+        <div class="p-5 rounded-xl bg-franz-card border border-franz-border hover:border-franz-green transition-all cursor-pointer" onclick="openModal('demo')">
+          <div class="text-white font-bold text-sm">iOS App</div>
+          <div class="text-xs text-gray-400 mt-1">iPhone & iPad</div>
+        </div>
+        <div class="p-5 rounded-xl bg-franz-card border border-franz-border hover:border-franz-orange transition-all cursor-pointer" onclick="openModal('demo')">
+          <div class="text-white font-bold text-sm">Windows</div>
+          <div class="text-xs text-gray-400 mt-1">App Nativo Desktop</div>
+        </div>
+        <div class="col-span-2 sm:col-span-1 p-5 rounded-xl bg-franz-card border border-franz-border hover:border-franz-orange transition-all cursor-pointer" onclick="openModal('demo')">
+          <div class="text-white font-bold text-sm">macOS</div>
+          <div class="text-xs text-gray-400 mt-1">Apple Silicon & Intel</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section id="faq" class="py-20 bg-franz-black">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-xs font-mono font-bold uppercase tracking-widest text-franz-orange">Dúvidas Frequentes</span>
+        <h2 class="text-3xl font-black text-white mt-2">Perguntas & Respostas</h2>
+      </div>
+
+      <div class="space-y-3" id="faq-list">
+        <div class="bg-franz-card border border-franz-border rounded-xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-white text-sm sm:text-base">
+            <span>A conta Demo de $10.000 é realmente gratuita?</span>
+            <span class="text-franz-orange text-xl font-mono">+</span>
+          </button>
+          <div class="faq-content hidden px-6 pb-4 text-sm text-gray-400">
+            Sim! Você recebe $10.000 em saldo virtual para praticar em condições reais de mercado, sem risco financeiro e podendo recarregar o saldo demo quando desejar.
+          </div>
+        </div>
+
+        <div class="bg-franz-card border border-franz-border rounded-xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-white text-sm sm:text-base">
+            <span>Quais são os ativos disponíveis na Ativos Franz?</span>
+            <span class="text-franz-orange text-xl font-mono">+</span>
+          </button>
+          <div class="faq-content hidden px-6 pb-4 text-sm text-gray-400">
+            Disponibilizamos 113 ativos divididos em 5 categorias: Ações (EUA e B3 como Apple, Tesla, Petrobras, Vale), Criptomoedas (Bitcoin, Ethereum, Solana), Pares de Forex, Commodities (Ouro, Petróleo, Café) e Índices Mundiais (S&P 500, Ibovespa, NASDAQ).
+          </div>
+        </div>
+
+        <div class="bg-franz-card border border-franz-border rounded-xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-white text-sm sm:text-base">
+            <span>Qual o valor mínimo para começar na conta real?</span>
+            <span class="text-franz-orange text-xl font-mono">+</span>
+          </button>
+          <div class="faq-content hidden px-6 pb-4 text-sm text-gray-400">
+            O depósito mínimo é de apenas $10 (ou equivalente em Reais via PIX) e você pode abrir operações individuais a partir de $1, com 0% de comissão de corretagem.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA BANNER -->
+  <section class="py-16 bg-gradient-to-r from-franz-orange/20 via-franz-surface to-franz-green/20 border-t border-franz-border">
+    <div class="max-w-4xl mx-auto px-4 text-center space-y-6">
+      <h2 class="text-3xl sm:text-4xl font-black text-white">Pronto para operar os +100 ativos da Ativos Franz?</h2>
+      <p class="text-gray-300">Abra sua conta em segundos e acesse o terminal profissional Dark Mode.</p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <button onclick="openModal('demo')" class="px-8 py-4 rounded-xl bg-franz-green hover:bg-franz-greenDark text-black font-extrabold text-base glow-green transition-all">
+          Abrir Conta Demo ($10.000)
+        </button>
+        <button onclick="openModal('real')" class="px-8 py-4 rounded-xl bg-franz-orange hover:bg-franz-orangeHover text-black font-extrabold text-base glow-orange transition-all">
+          Criar Conta Real
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER & RISK DISCLAIMER -->
+  <footer class="bg-franz-black border-t border-franz-border py-12 text-xs text-gray-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+        <div class="flex items-center gap-2">
+          <span class="text-lg font-extrabold text-white">ATIVOS <span class="text-franz-orange">FRANZ</span></span>
+          <span class="px-2 py-0.5 rounded bg-franz-card border border-franz-border text-[10px] font-mono text-franz-green">v2.6</span>
+        </div>
+        <div class="flex flex-wrap gap-6 text-gray-400">
+          <a href="#ativos" class="hover:text-white">Lista de Ativos</a>
+          <a href="#como-funciona" class="hover:text-white">Pagamentos</a>
+          <a href="#recursos" class="hover:text-white">Social Trading</a>
+          <a href="#faq" class="hover:text-white">Termos & Privacidade</a>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-xl bg-franz-surface border border-franz-border leading-relaxed">
+        <strong class="text-gray-300">Aviso de Risco:</strong> Negociar e investir em ativos financeiros envolve um nível significativo de risco e pode não ser adequado para todos os investidores. Antes de operar com fundos reais, considere cuidadosamente seus objetivos de investimento, nível de experiência e apetite ao risco. Nunca invista capital que você não pode perder. Utilize a Conta Demo gratuita da Ativos Franz para testar suas estratégias sem riscos.
+      </div>
+
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-2 border-t border-franz-border/60">
+        <span>© 2026 Ativos Franz. Todos os direitos reservados.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: CONTA DEMO + CONTA REAL (Pix + chave via WhatsApp) -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onclick="if(event.target===this)closeModal()">
+    <div class="bg-franz-surface border border-franz-border rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl" role="dialog" aria-modal="true">
+      <button onclick="closeModal()" aria-label="Fechar" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <!-- DEMO -->
+      <div id="demo-pane">
+        <div class="text-center mb-6">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold bg-franz-green/15 text-franz-green mb-3">CONTA DEMO GRATUITA • $10.000</span>
+          <h3 class="text-2xl font-black text-white">Ativar conta demo</h3>
+          <p class="text-xs text-gray-400 mt-1">Acesso imediato aos 113 ativos globais.</p>
+        </div>
+        <form id="demo-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Seu melhor e-mail</label>
+            <input type="email" required placeholder="voce@exemplo.com" class="w-full px-4 py-3 rounded-xl bg-franz-black border border-franz-border text-white text-base focus:outline-none focus:border-franz-orange" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Crie uma senha</label>
+            <input type="password" required minlength="6" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-franz-black border border-franz-border text-white text-base focus:outline-none focus:border-franz-orange" />
+          </div>
+          <button type="submit" class="w-full min-h-[48px] rounded-full bg-franz-orange hover:bg-franz-orangeHover text-black font-bold transition-all active:scale-[0.98]">Liberar acesso agora</button>
+        </form>
+        <div id="modal-success" class="hidden text-center py-6 space-y-3">
+          <div class="w-12 h-12 rounded-full bg-franz-green/20 text-franz-green flex items-center justify-center mx-auto">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <h4 class="text-lg font-bold text-white">Conta criada com sucesso!</h4>
+          <p class="text-xs text-gray-400">Seu saldo de demonstração de $10.000 foi creditado. Role até o simulador ou explore os 113 ativos.</p>
+          <button onclick="closeModal()" class="px-6 py-2.5 rounded-lg bg-franz-green text-black font-bold text-xs">Ir para o terminal</button>
+        </div>
+      </div>
+
+      <!-- CONTA REAL -->
+      <div id="real-pane" class="hidden">
+        <div id="r-dots" class="flex gap-1.5 mb-6 pr-8" aria-hidden="true"><i class="flex-1 h-[3px] rounded bg-franz-orange"></i><i class="flex-1 h-[3px] rounded bg-franz-border"></i><i class="flex-1 h-[3px] rounded bg-franz-border"></i><i class="flex-1 h-[3px] rounded bg-franz-border"></i></div>
+
+        <form data-rstep onsubmit="realSubmitInfo(event)" class="space-y-3">
+          <h3 class="text-2xl font-black text-white tracking-tight">Criar conta real</h3>
+          <p class="text-sm text-gray-400 pb-2">Informe seus dados. O administrador libera sua conta depois de confirmar o pagamento.</p>
+          <input name="n" required placeholder="Nome completo" autocomplete="name" class="w-full px-4 py-3 rounded-xl bg-franz-black border border-franz-border text-white text-base focus:outline-none focus:border-franz-orange" />
+          <input name="e" type="email" required placeholder="E-mail" autocomplete="email" class="w-full px-4 py-3 rounded-xl bg-franz-black border border-franz-border text-white text-base focus:outline-none focus:border-franz-orange" />
+          <input name="w" type="tel" required placeholder="WhatsApp com DDD" autocomplete="tel" class="w-full px-4 py-3 rounded-xl bg-franz-black border border-franz-border text-white text-base focus:outline-none focus:border-franz-orange" />
+          <button type="submit" class="w-full min-h-[48px] rounded-full bg-franz-orange hover:bg-franz-orangeHover text-black font-bold transition-all active:scale-[0.98]">Continuar</button>
+        </form>
+
+        <div data-rstep class="hidden">
+          <h3 class="text-2xl font-black text-white tracking-tight">Escolha seus créditos</h3>
+          <p class="text-sm text-gray-400 mb-4">Pague por Pix e receba os créditos assim que o administrador confirmar.</p>
+          <div id="r-packs" class="grid grid-cols-3 gap-2 mb-4"></div>
+          <div class="rounded-2xl bg-franz-card border border-franz-border p-4 text-sm mb-4 space-y-1.5">
+            <div class="flex justify-between"><span class="text-gray-400">Créditos</span><b id="r-cr" class="text-white font-mono"></b></div>
+            <div class="flex justify-between"><span class="text-gray-400">Total no Pix</span><b id="r-tot" class="text-franz-green font-mono"></b></div>
+          </div>
+          <div class="space-y-2.5">
+            <button type="button" onclick="realMakeOrder()" class="w-full min-h-[48px] rounded-full bg-franz-orange hover:bg-franz-orangeHover text-black font-bold transition-all active:scale-[0.98]">Gerar pedido</button>
+            <button type="button" onclick="realGo(0)" class="w-full min-h-[48px] rounded-full bg-franz-card border border-franz-border text-white font-semibold hover:border-franz-orange transition-all">Voltar</button>
+          </div>
+        </div>
+
+        <div data-rstep class="hidden">
+          <h3 class="text-2xl font-black text-white tracking-tight">Pague com Pix</h3>
+          <p class="text-sm text-gray-400 mb-4">Pague e envie o comprovante no WhatsApp para receber sua chave de ativação.</p>
+          <div class="rounded-2xl bg-franz-card border border-franz-border p-4 text-sm mb-4 space-y-1.5">
+            <div class="flex justify-between gap-3"><span class="text-gray-400">Pedido</span><b id="r-oid" class="text-white font-mono"></b></div>
+            <div class="flex justify-between gap-3"><span class="text-gray-400">Valor</span><b id="r-pv" class="text-franz-green font-mono"></b></div>
+            <div class="flex justify-between gap-3"><span class="text-gray-400">Chave Pix</span><b id="r-pix" class="text-white font-mono break-all text-right"></b></div>
+          </div>
+          <div class="space-y-2.5">
+            <button type="button" onclick="realCopyPix()" class="w-full min-h-[48px] rounded-full bg-franz-card border border-franz-border text-white font-semibold hover:border-franz-orange transition-all">Copiar chave Pix</button>
+            <button type="button" onclick="realOpenWa()" class="w-full min-h-[48px] rounded-full bg-franz-orange hover:bg-franz-orangeHover text-black font-bold transition-all active:scale-[0.98]">Enviar comprovante no WhatsApp</button>
+            <button type="button" onclick="realGo(3)" class="w-full min-h-[48px] rounded-full bg-franz-card border border-franz-border text-white font-semibold hover:border-franz-orange transition-all">Já tenho minha chave</button>
+          </div>
+          <p id="r-copy" role="status" class="text-xs text-gray-500 mt-3 min-h-[1rem]"></p>
+        </div>
+
+        <form data-rstep onsubmit="realActivate(event)" class="hidden space-y-3">
+          <h3 class="text-2xl font-black text-white tracking-tight">Ative sua conta</h3>
+          <p class="text-sm text-gray-400 pb-2">Cole a chave que o administrador enviou no WhatsApp.</p>
+          <input id="r-key" required placeholder="FRZ-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" class="w-full px-4 py-3 rounded-xl bg-franz-black border border-franz-border text-white text-base focus:outline-none focus:border-franz-orange font-mono" />
+          <button type="submit" class="w-full min-h-[48px] rounded-full bg-franz-orange hover:bg-franz-orangeHover text-black font-bold transition-all active:scale-[0.98]">Ativar conta</button>
+          <p id="r-msg" role="status" class="text-sm text-gray-400 min-h-[1.25rem]"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT: 113 ATIVOS + SIMULADOR + FILTROS -->
+  <script>
+    // =========================================================
+    // 1. BANCO DE DADOS COM 113 ATIVOS REAIS (MAIS DE 100 ATIVOS)
+    // =========================================================
+    const assetsData = [
+      // AÇÕES (36)
+      { sym: "AAPL", name: "Apple Inc.", cat: "Ações", price: 229.40, change: +1.45, payout: 92 },
+      { sym: "TSLA", name: "Tesla Inc.", cat: "Ações", price: 342.10, change: +3.20, payout: 91 },
+      { sym: "NVDA", name: "NVIDIA Corp.", cat: "Ações", price: 146.85, change: +2.78, payout: 94 },
+      { sym: "MSFT", name: "Microsoft", cat: "Ações", price: 422.30, change: +0.65, payout: 90 },
+      { sym: "AMZN", name: "Amazon.com", cat: "Ações", price: 208.15, change: +1.12, payout: 91 },
+      { sym: "GOOGL", name: "Alphabet (Google)", cat: "Ações", price: 176.40, change: -0.45, payout: 89 },
+      { sym: "META", name: "Meta Platforms", cat: "Ações", price: 579.20, change: +1.88, payout: 92 },
+      { sym: "NFLX", name: "Netflix", cat: "Ações", price: 882.50, change: +0.94, payout: 90 },
+      { sym: "MCD", name: "McDonald's", cat: "Ações", price: 294.10, change: -0.22, payout: 87 },
+      { sym: "KO", name: "Coca-Cola", cat: "Ações", price: 64.30, change: +0.31, payout: 86 },
+      { sym: "DIS", name: "Walt Disney", cat: "Ações", price: 114.70, change: +1.05, payout: 88 },
+      { sym: "NKE", name: "Nike Inc.", cat: "Ações", price: 76.90, change: -1.15, payout: 86 },
+      { sym: "AMD", name: "AMD Semiconductors", cat: "Ações", price: 141.20, change: +2.10, payout: 91 },
+      { sym: "INTC", name: "Intel Corp.", cat: "Ações", price: 24.55, change: -0.80, payout: 85 },
+      { sym: "PYPL", name: "PayPal Holdings", cat: "Ações", price: 85.40, change: +1.60, payout: 88 },
+      { sym: "UBER", name: "Uber Technologies", cat: "Ações", price: 72.30, change: +0.75, payout: 87 },
+      { sym: "ABNB", name: "Airbnb Inc.", cat: "Ações", price: 135.80, change: -0.35, payout: 87 },
+      { sym: "SPOT", name: "Spotify Tech", cat: "Ações", price: 468.90, change: +2.45, payout: 89 },
+      { sym: "BABA", name: "Alibaba Group", cat: "Ações", price: 88.20, change: -1.40, payout: 88 },
+      { sym: "V", name: "Visa Inc.", cat: "Ações", price: 309.60, change: +0.52, payout: 89 },
+      { sym: "MA", name: "Mastercard", cat: "Ações", price: 521.40, change: +0.68, payout: 89 },
+      { sym: "JPM", name: "JPMorgan Chase", cat: "Ações", price: 243.15, change: +0.90, payout: 88 },
+      { sym: "WMT", name: "Walmart Inc.", cat: "Ações", price: 89.75, change: +0.40, payout: 86 },
+      { sym: "BA", name: "Boeing Co.", cat: "Ações", price: 152.30, change: -1.90, payout: 87 },
+      { sym: "IBM", name: "IBM Corp.", cat: "Ações", price: 221.60, change: +0.25, payout: 85 },
+      { sym: "ORCL", name: "Oracle Corp.", cat: "Ações", price: 189.40, change: +1.35, payout: 89 },
+      { sym: "CRM", name: "Salesforce", cat: "Ações", price: 332.80, change: +0.88, payout: 88 },
+      { sym: "ADBE", name: "Adobe Inc.", cat: "Ações", price: 512.10, change: -0.60, payout: 88 },
+      { sym: "QCOM", name: "Qualcomm", cat: "Ações", price: 161.90, change: +1.18, payout: 87 },
+      { sym: "SBUX", name: "Starbucks", cat: "Ações", price: 99.45, change: +0.42, payout: 85 },
+      { sym: "PETR4", name: "Petrobras PN (B3)", cat: "Ações", price: 38.42, change: +1.85, payout: 91 },
+      { sym: "VALE3", name: "Vale S.A. (B3)", cat: "Ações", price: 59.18, change: -0.55, payout: 90 },
+      { sym: "ITUB4", name: "Itaú Unibanco (B3)", cat: "Ações", price: 34.90, change: +0.72, payout: 89 },
+      { sym: "BBDC4", name: "Bradesco PN (B3)", cat: "Ações", price: 13.85, change: +0.45, payout: 87 },
+      { sym: "WEGE3", name: "WEG S.A. (B3)", cat: "Ações", price: 54.60, change: +1.30, payout: 89 },
+      { sym: "HAPV3", name: "Hapvida (B3)", cat: "Ações", price: 6.52, change: -3.12, payout: 88 },
+
+      // CRIPTOMOEDAS (25)
+      { sym: "BTC/USD", name: "Bitcoin", cat: "Cripto", price: 94280.40, change: +3.85, payout: 95 },
+      { sym: "ETH/USD", name: "Ethereum", cat: "Cripto", price: 3390.20, change: +2.40, payout: 94 },
+      { sym: "SOL/USD", name: "Solana", cat: "Cripto", price: 238.50, change: +5.15, payout: 93 },
+      { sym: "BNB/USD", name: "Binance Coin", cat: "Cripto", price: 642.10, change: +1.20, payout: 91 },
+      { sym: "XRP/USD", name: "Ripple (XRP)", cat: "Cripto", price: 1.48, change: +4.60, payout: 92 },
+      { sym: "ADA/USD", name: "Cardano", cat: "Cripto", price: 0.98, change: +2.90, payout: 90 },
+      { sym: "AVAX/USD", name: "Avalanche", cat: "Cripto", price: 41.30, change: +3.10, payout: 90 },
+      { sym: "DOGE/USD", name: "Dogecoin", cat: "Cripto", price: 0.41, change: -1.75, payout: 91 },
+      { sym: "DOT/USD", name: "Polkadot", cat: "Cripto", price: 8.45, change: +1.85, payout: 89 },
+      { sym: "LINK/USD", name: "Chainlink", cat: "Cripto", price: 18.20, change: +4.05, payout: 91 },
+      { sym: "POL/USD", name: "Polygon", cat: "Cripto", price: 0.56, change: -0.90, payout: 88 },
+      { sym: "LTC/USD", name: "Litecoin", cat: "Cripto", price: 96.40, change: +1.40, payout: 89 },
+      { sym: "UNI/USD", name: "Uniswap", cat: "Cripto", price: 11.80, change: +2.15, payout: 88 },
+      { sym: "ATOM/USD", name: "Cosmos", cat: "Cripto", price: 7.95, change: -0.65, payout: 87 },
+      { sym: "NEAR/USD", name: "Near Protocol", cat: "Cripto", price: 6.42, change: +3.45, payout: 89 },
+      { sym: "APT/USD", name: "Aptos", cat: "Cripto", price: 12.15, change: +1.95, payout: 88 },
+      { sym: "ARB/USD", name: "Arbitrum", cat: "Cripto", price: 0.92, change: -1.10, payout: 87 },
+      { sym: "OP/USD", name: "Optimism", cat: "Cripto", price: 2.18, change: +2.30, payout: 88 },
+      { sym: "SUI/USD", name: "Sui Network", cat: "Cripto", price: 3.65, change: +6.20, payout: 92 },
+      { sym: "TON/USD", name: "Toncoin", cat: "Cripto", price: 6.10, change: +1.15, payout: 90 },
+      { sym: "SHIB/USD", name: "Shiba Inu", cat: "Cripto", price: 0.000026, change: -2.10, payout: 89 },
+      { sym: "BCH/USD", name: "Bitcoin Cash", cat: "Cripto", price: 495.30, change: +0.85, payout: 88 },
+      { sym: "XLM/USD", name: "Stellar Lumens", cat: "Cripto", price: 0.44, change: +3.70, payout: 89 },
+      { sym: "FIL/USD", name: "Filecoin", cat: "Cripto", price: 5.85, change: +1.10, payout: 87 },
+      { sym: "AAVE/USD", name: "Aave Protocol", cat: "Cripto", price: 198.40, change: +2.80, payout: 89 },
+
+      // FOREX (24)
+      { sym: "EUR/USD", name: "Euro / Dólar EUA", cat: "Forex", price: 1.0542, change: +0.24, payout: 93 },
+      { sym: "GBP/USD", name: "Libra / Dólar EUA", cat: "Forex", price: 1.2618, change: +0.18, payout: 92 },
+      { sym: "USD/JPY", name: "Dólar / Iene Japonês", cat: "Forex", price: 154.32, change: -0.35, payout: 92 },
+      { sym: "USD/BRL", name: "Dólar / Real Brasileiro", cat: "Forex", price: 5.7840, change: -0.42, payout: 91 },
+      { sym: "EUR/BRL", name: "Euro / Real Brasileiro", cat: "Forex", price: 6.0975, change: -0.18, payout: 90 },
+      { sym: "USD/CHF", name: "Dólar / Franco Suíço", cat: "Forex", price: 0.8875, change: +0.12, payout: 90 },
+      { sym: "AUD/USD", name: "Dólar Australiano / USD", cat: "Forex", price: 0.6510, change: +0.31, payout: 90 },
+      { sym: "USD/CAD", name: "Dólar EUA / Canadense", cat: "Forex", price: 1.3985, change: -0.15, payout: 90 },
+      { sym: "NZD/USD", name: "Dólar Neozelandês / USD", cat: "Forex", price: 0.5862, change: +0.20, payout: 89 },
+      { sym: "EUR/GBP", name: "Euro / Libra Esterlina", cat: "Forex", price: 0.8355, change: +0.08, payout: 90 },
+      { sym: "EUR/JPY", name: "Euro / Iene Japonês", cat: "Forex", price: 162.68, change: -0.22, payout: 91 },
+      { sym: "GBP/JPY", name: "Libra / Iene Japonês", cat: "Forex", price: 194.70, change: -0.40, payout: 91 },
+      { sym: "AUD/JPY", name: "Dólar Aus / Iene", cat: "Forex", price: 100.46, change: +0.15, payout: 88 },
+      { sym: "EUR/AUD", name: "Euro / Dólar Aus", cat: "Forex", price: 1.6192, change: -0.10, payout: 88 },
+      { sym: "EUR/CHF", name: "Euro / Franco Suíço", cat: "Forex", price: 0.9356, change: +0.05, payout: 88 },
+      { sym: "GBP/CHF", name: "Libra / Franco Suíço", cat: "Forex", price: 1.1198, change: +0.14, payout: 88 },
+      { sym: "CAD/JPY", name: "Dólar Can / Iene", cat: "Forex", price: 110.34, change: -0.19, payout: 87 },
+      { sym: "CHF/JPY", name: "Franco Suíço / Iene", cat: "Forex", price: 173.88, change: -0.28, payout: 87 },
+      { sym: "USD/MXN", name: "Dólar / Peso Mexicano", cat: "Forex", price: 20.34, change: +0.55, payout: 88 },
+      { sym: "USD/ZAR", name: "Dólar / Rand Sul-Africano", cat: "Forex", price: 18.12, change: -0.32, payout: 86 },
+      { sym: "USD/TRY", name: "Dólar / Lira Turca", cat: "Forex", price: 34.58, change: +0.18, payout: 85 },
+      { sym: "USD/CNH", name: "Dólar / Yuan Chinês", cat: "Forex", price: 7.2450, change: +0.09, payout: 88 },
+      { sym: "USD/SGD", name: "Dólar / Dólar Singapura", cat: "Forex", price: 1.3410, change: -0.06, payout: 87 },
+      { sym: "EUR/CAD", name: "Euro / Dólar Canadense", cat: "Forex", price: 1.4743, change: +0.11, payout: 88 },
+
+      // COMMODITIES (14)
+      { sym: "XAU/USD", name: "Ouro (Gold Spot)", cat: "Commodities", price: 2684.50, change: +1.15, payout: 93 },
+      { sym: "XAG/USD", name: "Prata (Silver Spot)", cat: "Commodities", price: 31.25, change: +1.65, payout: 91 },
+      { sym: "WTI", name: "Petróleo Bruto WTI", cat: "Commodities", price: 70.40, change: -0.85, payout: 90 },
+      { sym: "BRENT", name: "Petróleo Brent", cat: "Commodities", price: 74.15, change: -0.72, payout: 90 },
+      { sym: "NGAS", name: "Gás Natural", cat: "Commodities", price: 3.12, change: +2.90, payout: 89 },
+      { sym: "COPPER", name: "Cobre (Copper)", cat: "Commodities", price: 4.18, change: +0.45, payout: 87 },
+      { sym: "XPT/USD", name: "Platina", cat: "Commodities", price: 968.00, change: +0.62, payout: 86 },
+      { sym: "XPD/USD", name: "Paládio", cat: "Commodities", price: 1012.40, change: -1.10, payout: 86 },
+      { sym: "CORN", name: "Milho (Corn)", cat: "Commodities", price: 428.50, change: +0.35, payout: 85 },
+      { sym: "WHEAT", name: "Trigo (Wheat)", cat: "Commodities", price: 546.25, change: -0.50, payout: 85 },
+      { sym: "SOY", name: "Soja (Soybeans)", cat: "Commodities", price: 988.75, change: +0.82, payout: 86 },
+      { sym: "COFFEE", name: "Café Arábica", cat: "Commodities", price: 298.40, change: +2.10, payout: 88 },
+      { sym: "SUGAR", name: "Açúcar Nº 11", cat: "Commodities", price: 21.65, change: -0.40, payout: 85 },
+      { sym: "COCOA", name: "Cacau (Cocoa)", cat: "Commodities", price: 8940.00, change: +1.95, payout: 87 },
+
+      // ÍNDICES (14)
+      { sym: "SPX500", name: "S&P 500 (EUA)", cat: "Índices", price: 5985.20, change: +0.78, payout: 92 },
+      { sym: "NAS100", name: "NASDAQ 100 Tech", cat: "Índices", price: 20890.50, change: +1.25, payout: 93 },
+      { sym: "US30", name: "Dow Jones 30", cat: "Índices", price: 44120.80, change: +0.52, payout: 91 },
+      { sym: "IBOV", name: "Ibovespa (Brasil)", cat: "Índices", price: 128450.00, change: +0.95, payout: 91 },
+      { sym: "GER40", name: "DAX 40 (Alemanha)", cat: "Índices", price: 19340.10, change: +0.44, payout: 90 },
+      { sym: "UK100", name: "FTSE 100 (Londres)", cat: "Índices", price: 8190.40, change: -0.18, payout: 89 },
+      { sym: "FRA40", name: "CAC 40 (França)", cat: "Índices", price: 7315.60, change: +0.30, payout: 89 },
+      { sym: "JP225", name: "Nikkei 225 (Japão)", cat: "Índices", price: 38620.00, change: -0.45, payout: 90 },
+      { sym: "HK50", name: "Hang Seng (Hong Kong)", cat: "Índices", price: 19680.25, change: +1.10, payout: 89 },
+      { sym: "US2000", name: "Russell 2000", cat: "Índices", price: 2385.40, change: +0.88, payout: 88 },
+      { sym: "EU50", name: "Euro Stoxx 50", cat: "Índices", price: 4820.75, change: +0.25, payout: 89 },
+      { sym: "AUS200", name: "ASX 200 (Austrália)", cat: "Índices", price: 8340.90, change: +0.41, payout: 88 },
+      { sym: "CN50", name: "FTSE China A50", cat: "Índices", price: 13410.50, change: -0.62, payout: 87 },
+      { sym: "VIX", name: "Índice de Volatilidade", cat: "Índices", price: 15.24, change: -2.40, payout: 88 }
+    ];
+
+    // =========================================================
+    // 2. RENDERIZAÇÃO DO TICKER SUPERIOR
+    // =========================================================
+    const TICKER_SYMS = ['BTC/USD','ETH/USD','SOL/USD','BNB/USD','XRP/USD','DOGE/USD','ADA/USD','AVAX/USD','LINK/USD','USD/BRL','EUR/USD','GBP/USD','EUR/BRL','USD/JPY'];
+
+    function initTicker() {
+      const track = document.getElementById('ticker-track');
+      const featured = TICKER_SYMS.map(sym => byS[sym]).filter(Boolean);
+      const buildItems = () => featured.map(a => {
+        const i = chgInfo(a);
+        return `
+          <div class="inline-flex items-center gap-2.5 px-5 border-r border-franz-border text-xs font-mono">
+            <span class="font-bold text-white">${a.sym}</span>
+            <span class="text-gray-400">${curOf(a)}${formatPrice(a.price)}</span>
+            <span class="${i.c} font-bold">${i.t}</span>
+          </div>
+        `;
+      }).join('');
+      track.innerHTML = buildItems() + buildItems(); // Duplicate for seamless loop
+    }
+
+    function formatPrice(val) {
+      if (val < 0.001) return val.toFixed(8);
+      if (val < 0.01) return val.toFixed(6);
+      if (val < 10) return val.toFixed(4);
+      return val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    // =========================================================
+    // 3. EXPLORADOR DE 113 ATIVOS (FILTRO, BUSCA, PAGINAÇÃO)
+    // =========================================================
+    let currentCategory = 'all';
+    let searchQuery = '';
+    let visibleLimit = 24;
+    let showAllMode = false;
+
+    function getFilteredAssets() {
+      return assetsData.filter(a => {
+        const matchesCat = currentCategory === 'all' || a.cat === currentCategory;
+        const q = searchQuery.toLowerCase().trim();
+        const matchesSearch = !q || a.sym.toLowerCase().includes(q) || a.name.toLowerCase().includes(q) || a.cat.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+    }
+
+    function renderAssets() {
+      const grid = document.getElementById('assets-grid');
+      const filtered = getFilteredAssets();
+      const limit = showAllMode ? filtered.length : visibleLimit;
+      const slice = filtered.slice(0, limit);
+
+      document.getElementById('showing-count').textContent = slice.length;
+      document.getElementById('total-filtered-count').textContent = filtered.length;
+
+      const loadMoreContainer = document.getElementById('load-more-container');
+      if (slice.length >= filtered.length) {
+        loadMoreContainer.classList.add('hidden');
+      } else {
+        loadMoreContainer.classList.remove('hidden');
+      }
+
+      if (slice.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-12 text-center bg-franz-card border border-franz-border rounded-2xl">
+            <p class="text-gray-400 font-medium">Nenhum ativo encontrado para "<span class="text-white">${searchQuery}</span>".</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = slice.map(a => {
+        const isPos = a.change >= 0;
+        const catColor = a.cat === 'Cripto' ? 'text-franz-orange bg-franz-orange/10 border-franz-orange/30'
+                       : a.cat === 'Forex' ? 'text-franz-green bg-franz-green/10 border-franz-green/30'
+                       : 'text-gray-300 bg-white/5 border-white/10';
+        return `
+          <div class="p-4 rounded-xl bg-franz-card border border-franz-border hover:border-franz-orange/70 transition-all group flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono font-extrabold text-white text-sm">${a.sym}</span>
+                  <span class="px-1.5 py-0.5 text-[10px] font-mono rounded border ${catColor}">${a.cat}</span>
+                </div>
+                <div class="text-xs text-gray-400 mt-0.5 truncate max-w-[160px]">${a.name}</div>
+              </div>
+              <span class="px-2 py-1 rounded-lg bg-franz-green/15 text-franz-green font-mono text-[11px] font-bold">
+                +${a.payout}%
+              </span>
+            </div>
+
+            <div class="flex items-end justify-between pt-2 border-t border-franz-border/60">
+              <div>
+                <div class="text-sm font-mono font-bold text-white"><span data-px="${a.sym}">${curOf(a)}${formatPrice(a.price)}</span><span data-tag="${a.sym}" class="ml-1 text-[9px]"></span></div>
+                <div data-chg="${a.sym}" class="text-[11px] font-mono font-bold ${chgInfo(a).c}">${chgInfo(a).t}</div>
+              </div>
+              <button onclick="selectAssetForSim('${a.sym}')" class="px-3 py-1.5 rounded-lg bg-franz-black border border-franz-border group-hover:bg-franz-orange group-hover:text-black group-hover:border-franz-orange text-xs font-bold text-gray-200 transition-all">
+                Negociar
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      updateLiveUI();
+    }
+
+    function showMoreAssets() {
+      visibleLimit += 24;
+      renderAssets();
+    }
+
+    function toggleShowAll() {
+      showAllMode = !showAllMode;
+      const btn = document.getElementById('toggle-all-btn');
+      btn.textContent = showAllMode ? 'Compactar visualização' : 'Mostrar todos os 113 ativos de uma vez';
+      renderAssets();
+    }
+
+    // Category Filter Listeners
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.classList.remove('active', 'bg-franz-orange', 'text-black');
+          b.classList.add('bg-franz-card', 'text-gray-300', 'border', 'border-franz-border');
+        });
+        btn.classList.add('active', 'bg-franz-orange', 'text-black');
+        btn.classList.remove('bg-franz-card', 'text-gray-300', 'border', 'border-franz-border');
+        currentCategory = btn.getAttribute('data-cat');
+        visibleLimit = 24;
+        renderAssets();
+      });
+    });
+
+    // Search Listener
+    document.getElementById('asset-search').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      visibleLimit = 24;
+      renderAssets();
+    });
+
+    // =========================================================
+    // 4. SIMULADOR INTERATIVO DE GRÁFICO E OPERAÇÕES (HERO)
+    // =========================================================
+    let simBalance = 10000.00;
+    let simStake = 100;
+    let currentSimAsset = assetsData.find(a => a.sym === "BTC/USD");
+    let chartPoints = [];
+
+    function initChartPoints(basePrice) {
+      chartPoints = [];
+      let p = basePrice;
+      for (let i = 0; i < 45; i++) {
+        p = p * (1 + (Math.random() - 0.49) * 0.004);
+        chartPoints.push(p);
+      }
+    }
+
+    function selectAssetForSim(sym) {
+      const found = assetsData.find(a => a.sym === sym);
+      if (!found) return;
+      currentSimAsset = found;
+      document.getElementById('sim-symbol-badge').textContent = found.sym.split('/')[0].slice(0, 4);
+      document.getElementById('sim-asset-name').textContent = `${found.name} (${found.sym})`;
+      document.getElementById('sim-payout').textContent = `${found.payout}% Payout`;
+      document.getElementById('sim-price').textContent = curOf(found) + formatPrice(found.price);
+      updateStakeUI();
+      initChartPoints(found.price);
+      loadHistory(found);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function adjustStake(delta) {
+      simStake = Math.max(10, Math.min(2000, simStake + delta));
+      updateStakeUI();
+    }
+
+    function updateStakeUI() {
+      document.getElementById('sim-stake').textContent = `$${simStake}`;
+      const ret = simStake * (1 + currentSimAsset.payout / 100);
+      document.getElementById('sim-return').textContent = `$${ret.toFixed(2)}`;
+    }
+
+    function placeDemoTrade(dir) {
+      const fb = document.getElementById('trade-feedback');
+      const label = dir === 'UP' ? 'COMPRA' : 'VENDA';
+      const GREEN = ['bg-franz-green/20', 'text-franz-green', 'border', 'border-franz-green/40'];
+      const ORANGE = ['bg-franz-orange/20', 'text-franz-orange', 'border', 'border-franz-orange/40'];
+      const NEUTRAL = ['bg-white/10', 'text-white', 'border', 'border-white/20'];
+      const show = (cls, txt, ms) => {
+        fb.classList.remove('hidden', ...GREEN, ...ORANGE, ...NEUTRAL);
+        fb.classList.add(...cls);
+        fb.textContent = txt;
+        clearTimeout(fb._t);
+        if (ms) fb._t = setTimeout(() => fb.classList.add('hidden'), ms);
+      };
+      const paint = () => {
+        document.getElementById('sim-balance').textContent = `$${simBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      };
+      const a = currentSimAsset;
+
+      // Ativo com preço real: a operação é resolvida pelo preço de mercado após 10s
+      if (isFresh(a)) {
+        const stake = simStake;
+        if (simBalance < stake) { show(ORANGE, 'Saldo demo insuficiente', 2200); return; }
+        const entry = a.price;
+        simBalance -= stake; paint();
+        show(NEUTRAL, `${label} aberta a ${curOf(a)}${formatPrice(entry)} • 10s`, 0);
+        setTimeout(() => {
+          const exit = a.price;
+          if (exit === entry) { simBalance += stake; show(NEUTRAL, 'EMPATE: valor devolvido', 3200); }
+          else if ((dir === 'UP') === (exit > entry)) {
+            const ret = stake * (1 + a.payout / 100);
+            simBalance += ret;
+            show(GREEN, `${label} VENCEDORA: +$${(ret - stake).toFixed(2)}`, 3200);
+          } else {
+            show(ORANGE, `${label} ENCERRADA (-$${stake.toFixed(2)})`, 3200);
+          }
+          paint();
+        }, 10000);
+        return;
+      }
+
+      // Ativo de referência (sem feed): resultado simulado
+      const win = Math.random() > 0.5;
+      if (win) {
+        const profit = simStake * (a.payout / 100);
+        simBalance += profit;
+        show(GREEN, `${label} VENCEDORA: +$${profit.toFixed(2)}`, 2600);
+      } else {
+        simBalance -= simStake;
+        show(ORANGE, `${label} EXECUTADA (-$${simStake.toFixed(2)})`, 2600);
+      }
+      paint();
+    }
+
+    function drawChart() {
+      const canvas = document.getElementById('heroChart');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+
+      const w = rect.width;
+      const h = rect.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle Grid
+      ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+      ctx.lineWidth = 1;
+      for (let y = 30; y < h; y += 40) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      const min = Math.min(...chartPoints) * 0.9985;
+      const max = Math.max(...chartPoints) * 1.0015;
+      const range = max - min || 1;
+      const stepX = w / (chartPoints.length - 1);
+
+      const lastVal = chartPoints[chartPoints.length - 1];
+      const prevVal = chartPoints[chartPoints.length - 2];
+      const isUp = lastVal >= prevVal;
+      const lineColor = isUp ? '#00E676' : '#FF6B00';
+
+      // Area Gradient
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, isUp ? 'rgba(0, 230, 118, 0.25)' : 'rgba(255, 107, 0, 0.25)');
+      grad.addColorStop(1, 'rgba(5, 5, 7, 0)');
+
+      ctx.beginPath();
+      chartPoints.forEach((p, idx) => {
+        const x = idx * stepX;
+        const y = h - ((p - min) / range) * (h - 40) - 20;
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = lineColor;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Fill area
+      ctx.lineTo(w, h);
+      ctx.lineTo(0, h);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Pulsing end dot
+      const lastY = h - ((lastVal - min) / range) * (h - 40) - 20;
+      ctx.beginPath();
+      ctx.arc(w - 4, lastY, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = lineColor;
+      ctx.fill();
+    }
+
+    // =========================================================
+    // DADOS AO VIVO
+    //  - Cripto : Binance (WebSocket, tempo real, sem chave)
+    //  - Forex  : open.er-api.com (taxa de referência, atualiza ~1x/dia)
+    //  - B3     : brapi.dev (precisa de token grátis)   -> LIVE_CFG.brapiToken
+    //  - EUA    : Finnhub (precisa de chave grátis)      -> LIVE_CFG.finnhubKey
+    //  Sem chave, esses ativos seguem como "ref." (valor de referência).
+    // =========================================================
+    const LIVE_CFG = { brapiToken: '', finnhubKey: '' };
+    const byS = Object.fromEntries(assetsData.map(a => [a.sym, a]));
+    const BIN = {};
+    const isB3 = a => a.cat === 'Ações' && /\(B3\)/.test(a.name);
+    const curOf = a => isB3(a) ? 'R$ ' : (a.cat === 'Forex' || a.cat === 'Índices') ? '' : '$';
+    const isFresh = a => !!(a.src && a.stamp && Date.now() - a.stamp < (a.ttl || 0));
+    const chgInfo = a => {
+      if (a.change == null || !isFinite(a.change)) return { t: '—', c: 'text-gray-400' };
+      const up = a.change >= 0;
+      return { t: (up ? '▲ +' : '▼ ') + a.change.toFixed(2) + '%', c: up ? 'text-franz-green' : 'text-franz-orange' };
+    };
+
+    assetsData.forEach(a => {
+      if (a.cat === 'Cripto') { a.src = 'Binance'; a.tag = 'AO VIVO'; a.ttl = 20000; BIN[a.sym.split('/')[0] + 'USDT'] = a; }
+      else if (a.cat === 'Forex') { a.src = 'Taxa do dia'; a.tag = 'TAXA DO DIA'; a.ttl = 2 * 3600e3; }
+      else if (isB3(a) && LIVE_CFG.brapiToken) { a.src = 'B3'; a.tag = 'AO VIVO'; a.ttl = 300e3; }
+      else if (a.sym === 'IBOV' && LIVE_CFG.brapiToken) { a.src = 'B3'; a.tag = 'AO VIVO'; a.ttl = 300e3; }
+      else if (a.cat === 'Ações' && LIVE_CFG.finnhubKey) { a.src = 'Finnhub'; a.tag = 'AO VIVO'; a.ttl = 300e3; }
+    });
+
+    let lastWs = 0, wsTry = 0;
+    function connectBinance() {
+      const streams = Object.keys(BIN).map(k => k.toLowerCase() + '@miniTicker').join('/');
+      let ws;
+      try { ws = new WebSocket('wss://stream.binance.com:9443/stream?streams=' + streams); } catch (e) { return; }
+      ws.onopen = () => { wsTry = 0; };
+      ws.onmessage = (m) => {
+        try {
+          const d = JSON.parse(m.data).data, a = BIN[d.s];
+          const c = +d.c, o = +d.o;
+          if (!a || !isFinite(c)) return;
+          a.price = c; if (o) a.change = (c - o) / o * 100; a.stamp = lastWs = Date.now();
+        } catch (e) {}
+      };
+      ws.onclose = () => setTimeout(connectBinance, Math.min(15000, 1000 * 2 ** wsTry++));
+      ws.onerror = () => ws.close();
+    }
+
+    async function binanceSnapshot() {
+      try {
+        const r = await fetch('https://data-api.binance.vision/api/v3/ticker/24hr?symbols=' + encodeURIComponent(JSON.stringify(Object.keys(BIN))));
+        const arr = await r.json();
+        if (!Array.isArray(arr)) return;
+        arr.forEach(d => { const a = BIN[d.symbol]; if (a) { a.price = +d.lastPrice; a.change = +d.priceChangePercent; a.stamp = Date.now(); } });
+      } catch (e) {}
+    }
+
+    async function fetchForex() {
+      try {
+        const j = await (await fetch('https://open.er-api.com/v6/latest/USD')).json();
+        if (j.result !== 'success') return;
+        const R = j.rates; R.CNH = R.CNY;
+        assetsData.filter(a => a.cat === 'Forex').forEach(a => {
+          const [b, q] = a.sym.split('/');
+          if (R[b] && R[q]) { a.price = R[q] / R[b]; a.change = null; a.stamp = Date.now(); }
+        });
+      } catch (e) {}
+    }
+
+    async function fetchBrapi() {
+      const t = LIVE_CFG.brapiToken; if (!t) return;
+      const list = assetsData.filter(isB3).map(a => a.sym).concat('^BVSP');
+      try {
+        const j = await (await fetch('https://brapi.dev/api/quote/' + list.join(',') + '?token=' + encodeURIComponent(t))).json();
+        (j.results || []).forEach(q => {
+          const a = q.symbol === '^BVSP' ? byS.IBOV : byS[q.symbol];
+          if (a && q.regularMarketPrice) { a.price = q.regularMarketPrice; a.change = q.regularMarketChangePercent; a.stamp = Date.now(); }
+        });
+      } catch (e) {}
+    }
+
+    let finnBusy = false;
+    async function fetchFinnhub() {
+      const k = LIVE_CFG.finnhubKey; if (!k || finnBusy) return;
+      finnBusy = true;
+      for (const a of assetsData.filter(x => x.cat === 'Ações' && !isB3(x))) {
+        try {
+          const j = await (await fetch('https://finnhub.io/api/v1/quote?symbol=' + a.sym + '&token=' + encodeURIComponent(k))).json();
+          if (j && j.c > 0) { a.price = j.c; a.change = j.dp; a.stamp = Date.now(); }
+        } catch (e) {}
+      }
+      finnBusy = false;
+    }
+
+    async function loadHistory(a) {
+      if (a.cat !== 'Cripto') return;
+      try {
+        const r = await fetch('https://data-api.binance.vision/api/v3/klines?symbol=' + a.sym.split('/')[0] + 'USDT&interval=1m&limit=45');
+        const k = await r.json();
+        if (a !== currentSimAsset || !Array.isArray(k) || !k.length) return;
+        chartPoints = k.map(x => +x[4]);
+        drawChart();
+      } catch (e) {}
+    }
+
+    function updateLiveUI() {
+      document.querySelectorAll('[data-px]').forEach(el => {
+        const a = byS[el.dataset.px]; if (!a) return;
+        const t = curOf(a) + formatPrice(a.price);
+        if (el.textContent !== t) el.textContent = t;
+      });
+      document.querySelectorAll('[data-chg]').forEach(el => {
+        const a = byS[el.dataset.chg]; if (!a) return;
+        const i = chgInfo(a);
+        el.textContent = i.t; el.className = 'text-[11px] font-mono font-bold ' + i.c;
+      });
+      document.querySelectorAll('[data-tag]').forEach(el => {
+        const a = byS[el.dataset.tag]; if (!a) return;
+        if (isFresh(a)) { el.textContent = '● ' + a.tag; el.className = 'ml-1 text-[9px] font-bold text-franz-green'; }
+        else { el.textContent = 'ref.'; el.className = 'ml-1 text-[9px] text-gray-500'; }
+      });
+      const a = currentSimAsset, s = document.getElementById('sim-source');
+      if (s) s.textContent = isFresh(a) ? a.tag + ' • ' + a.src.toUpperCase() : a.src ? 'CONECTANDO • ' + a.src.toUpperCase() : 'PREÇO DE REFERÊNCIA • SIMULADO';
+    }
+
+    function startLive() {
+      connectBinance(); binanceSnapshot(); fetchForex(); fetchBrapi(); fetchFinnhub();
+      setInterval(() => { if (Date.now() - lastWs > 8000) binanceSnapshot(); }, 5000);
+      setInterval(fetchForex, 30 * 60e3);
+      setInterval(fetchBrapi, 30e3);
+      setInterval(fetchFinnhub, 60e3);
+      setInterval(updateLiveUI, 1000);
+      setInterval(initTicker, 3000);
+    }
+
+    // Tick do gráfico: preço real quando há feed; caminhada simulada só para ativos de referência
+    setInterval(() => {
+      if (chartPoints.length === 0) return;
+      const a = currentSimAsset;
+      const last = chartPoints[chartPoints.length - 1];
+      let next;
+      if (isFresh(a)) next = a.price;
+      else if (a.src) next = last;
+      else next = last * (1 + (Math.random() - 0.49) * 0.0028);
+      chartPoints.shift();
+      chartPoints.push(next);
+      document.getElementById('sim-price').textContent = curOf(a) + formatPrice(next);
+      drawChart();
+    }, 900);
+
+    // =========================================================
+    // 5. MODAL E FAQ INTERATIVOS
+    // =========================================================
+    function openModal(type) {
+      const modal = document.getElementById('auth-modal');
+      const demo = document.getElementById('demo-pane');
+      const real = document.getElementById('real-pane');
+      if (type === 'real') {
+        demo.classList.add('hidden');
+        real.classList.remove('hidden');
+        realGo(0);
+      } else {
+        real.classList.add('hidden');
+        demo.classList.remove('hidden');
+        document.getElementById('demo-form').classList.remove('hidden');
+        document.getElementById('modal-success').classList.add('hidden');
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('auth-modal').classList.add('hidden');
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      document.getElementById('demo-form').classList.add('hidden');
+      document.getElementById('modal-success').classList.remove('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    // =========================================================
+    // CONTA REAL: Pix + chave de ativação enviada pelo ADM no WhatsApp
+    // =========================================================
+    // CONFIGURE AQUI:
+    //  pixKey   -> sua chave Pix real
+    //  rate     -> R$ cobrados por 1 crédito ($1)  (5.5 é só exemplo)
+    //  endpoint -> URL da função de servidor que valida e consome a chave
+    //  demo     -> true SÓ para testar a tela (aceita qualquer chave no formato certo). Em produção: false
+    const REAL_CFG = { wa: '5585992121215', pixKey: 'SUA-CHAVE-PIX', rate: 5.5, packs: [10, 25, 50, 100, 250, 500], endpoint: '', demo: false };
+    const real = { credit: 25, oid: '', n: '', e: '', w: '' };
+    const brl = (v) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function realGo(n) {
+      document.querySelectorAll('[data-rstep]').forEach((s, i) => s.classList.toggle('hidden', i !== n));
+      document.querySelectorAll('#r-dots i').forEach((d, i) => {
+        d.className = 'flex-1 h-[3px] rounded ' + (i <= n ? 'bg-franz-orange' : 'bg-franz-border');
+      });
+    }
+
+    function realPrice() {
+      document.getElementById('r-cr').textContent = '$' + real.credit;
+      document.getElementById('r-tot').textContent = brl(real.credit * REAL_CFG.rate);
+    }
+
+    function initRealPacks() {
+      const box = document.getElementById('r-packs');
+      REAL_CFG.packs.forEach((c) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'rbtn min-h-[58px] rounded-xl bg-franz-card border border-franz-border font-bold text-white leading-tight';
+        b.innerHTML = '$' + c + '<small class="block font-normal text-gray-400 text-xs">' + brl(c * REAL_CFG.rate) + '</small>';
+        b.setAttribute('aria-pressed', c === real.credit);
+        b.onclick = () => {
+          real.credit = c;
+          box.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+          b.setAttribute('aria-pressed', 'true');
+          realPrice();
+        };
+        box.appendChild(b);
+      });
+      realPrice();
+    }
+
+    function realSubmitInfo(e) {
+      e.preventDefault();
+      const f = e.target;
+      real.n = f.n.value.trim(); real.e = f.e.value.trim(); real.w = f.w.value.trim();
+      realGo(1);
+    }
+
+    function realMakeOrder() {
+      real.oid = 'FRZ-' + Date.now().toString(36).toUpperCase().slice(-6);
+      document.getElementById('r-oid').textContent = real.oid;
+      document.getElementById('r-pv').textContent = brl(real.credit * REAL_CFG.rate);
+      document.getElementById('r-pix').textContent = REAL_CFG.pixKey;
+      realGo(2);
+    }
+
+    function realCopyPix() {
+      const m = document.getElementById('r-copy');
+      const fail = () => { m.textContent = 'Não foi possível copiar. Selecione a chave acima.'; };
+      try { navigator.clipboard.writeText(REAL_CFG.pixKey).then(() => { m.textContent = 'Chave Pix copiada.'; }, fail); } catch (x) { fail(); }
+    }
+
+    function realOpenWa() {
+      const t = [
+        'Olá! Fiz o pedido ' + real.oid + ' na Ativos Franz.',
+        'Nome: ' + real.n,
+        'E-mail: ' + real.e,
+        'Créditos: $' + real.credit + ' (' + brl(real.credit * REAL_CFG.rate) + ')',
+        'Segue o comprovante do Pix.'
+      ].join('\n');
+      window.open('https://wa.me/' + REAL_CFG.wa + '?text=' + encodeURIComponent(t), '_blank', 'noopener');
+    }
+
+    async function realActivate(e) {
+      e.preventDefault();
+      const m = document.getElementById('r-msg');
+      const k = document.getElementById('r-key').value.trim().toUpperCase();
+      if (!/^FRZ(-[A-Z0-9]{4}){3}$/.test(k)) { m.textContent = 'Chave inválida. Confira o formato FRZ-XXXX-XXXX-XXXX.'; return; }
+      if (REAL_CFG.endpoint) {
+        m.textContent = 'Validando…';
+        try {
+          const r = await fetch(REAL_CFG.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: k, email: real.e }) });
+          const j = await r.json();
+          m.textContent = j.ok ? 'Conta ativada. Créditos liberados.' : 'Chave não encontrada ou já usada.';
+        } catch (x) { m.textContent = 'Sem conexão. Tente de novo.'; }
+      } else if (REAL_CFG.demo) {
+        m.textContent = 'Conta ativada (modo demonstração).';
+      } else {
+        m.textContent = 'Validação indisponível. Fale com o administrador.';
+      }
+    }
+
+    function toggleFaq(btn) {
+      const content = btn.nextElementSibling;
+      const icon = btn.querySelector('span:last-child');
+      const isHidden = content.classList.contains('hidden');
+      content.classList.toggle('hidden');
+      icon.textContent = isHidden ? '−' : '+';
+    }
+
+    // Initialize Page
+    window.addEventListener('DOMContentLoaded', () => {
+      initTicker();
+      renderAssets();
+      initRealPacks();
+      initChartPoints(currentSimAsset.price);
+      startLive();
+      loadHistory(currentSimAsset);
+      updateStakeUI();
+      drawChart();
+    });
+
+    window.addEventListener('resize', drawChart);
+  </script>
+</body>
+</html>
