@@ -285,7 +285,8 @@ Inclua de 4 a 5 manchetes reais e recentes. Não invente notícias nem fontes.`;
     const vite = await createViteServer({
       server: {
         middlewareMode: true,
-        hmr: process.env.DISABLE_HMR === 'true' ? false : { server: httpServer },
+        allowedHosts: true,
+        ws: { server: httpServer },
       },
       appType: 'spa',
     });
